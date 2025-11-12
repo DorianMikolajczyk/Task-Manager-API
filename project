@@ -1,0 +1,73 @@
+task-manager/
+ ├─ src/
+ │   ├─ main/
+ │   │   ├─ java/com/example/taskmanager/
+ │   │   │   ├─ controller/
+ │   │   │   ├─ service/
+ │   │   │   ├─ model/
+ │   │   │   ├─ repository/
+ │   │   │   └─ TaskManagerApplication.java
+ │   │   └─ resources/
+ │   │       ├─ application.properties
+ │   │       └─ data.sql
+ │   └─ test/
+ │       └─ java/com/example/taskmanager/
+ │           └─ TaskServiceTests.java
+ └─ pom.xml
+
+
+@Entity
+public class Task {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String title;
+    private String description;
+    private LocalDate dueDate;
+    private String status;
+
+@RestController
+@RequestMapping("/api/tasks")
+public class TaskController {
+
+    private final TaskService taskService;
+
+    public TaskController(TaskService taskService) {
+        this.taskService = taskService;
+    }
+
+    @GetMapping
+    public List<Task> getAllTasks() {
+        return taskService.getAllTasks();
+    }
+
+    @PostMapping
+    public Task createTask(@RequestBody Task task) {
+        return taskService.createTask(task);
+    }
+
+    @GetMapping("/{id}")
+    public Task getTaskById(@PathVariable Long id) {
+        return taskService.getTaskById(id);
+    }
+
+    @PutMapping("/{id}")
+    public Task updateTask(@PathVariable Long id, @RequestBody Task task) {
+        return taskService.updateTask(id, task);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteTask(@PathVariable Long id) {
+        taskService.deleteTask(id);
+    }
+}
+
+
+spring.datasource.url=jdbc:h2:mem:taskdb
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+spring.jpa.hibernate.ddl-auto=update
+spring.h2.console.enabled=true
+
+
